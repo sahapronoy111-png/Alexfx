@@ -290,7 +290,7 @@
 
       const tabs = document.getElementById("categoryTabs");
       tabs.innerHTML = state.categories.map(cat =>
-        `<button class="btn tab ${cat === activeCat ? "active" : ""}" onclick="selectCat('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
+        `<button class="btn tab ${cat === activeCat ? "active" : ""}" onclick="selectCat('${cat.replace(/'/g, "\'")}')">${cat}</button>`
       ).join("");
 
       const filtered = state.items.filter(i => i.cat === activeCat);
