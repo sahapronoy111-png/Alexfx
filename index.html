@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pronoy Saha (Alexfx) — পোর্টফোলিও</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef7f1;
+      --surface: #ffffff;
+      --surface-2: #e3f2e8;
+      --text: #0f2417;
+      --muted: #466351;
+      --accent: #16a34a;
+      --accent-2: #0ea5e9;
+      --border: #cce5d5;
+      --shadow: 0 12px 30px rgba(15, 36, 23, 0.08);
+    }
+    body.theme-neon {
+      --bg: #070d0a;
+      --surface: #0e1913;
+      --surface-2: #14261c;
+      --text: #ecfdf3;
+      --muted: #93b8a2;
+      --accent: #22c55e;
+      --accent-2: #4ade80;
+      --border: #1e3b2b;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hind Siliguri", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.25s, color 0.25s;
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+    .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .hero { padding: 48px 0 32px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .logo-box { display: flex; justify-content: center; align-items: center; padding: 16px; }
+    .logo-box img { width: 100%; max-width: 260px; border-radius: 16px; object-fit: cover; }
+    h1 { margin: 8px 0 10px; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.2; }
+    h2 { margin: 0 0 16px; font-size: 1.5rem; }
+    .muted { color: var(--muted); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab.active { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .thumb-card { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+    .thumb-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .overlay {
+      position: inset; inset: 0;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 12px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.82));
+      color: #fff;
+    }
+    .exp-list { display: grid; gap: 10px; }
+    .exp-item { padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+    footer { margin-top: 48px; padding: 26px 0 40px; border-top: 1px solid var(--border); }
+    .modal {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0,0,0,0.72);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-box { width: 100%; max-width: 560px; max-height: 90vh; overflow: auto; }
+    .field { display: grid; gap: 5px; margin-bottom: 12px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit;
+    }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img id="headerLogo" src="IMG_20260420150205827.jpg" alt="Alexfx Logo" />
+        <span id="headerBrand">Alexfx</span>
+      </div>
+      <div class="row-actions" style="margin:0;">
+        <button class="btn" id="themeToggle" type="button">নিয়ন ডার্ক থিম</button>
+        <button class="btn btn-primary" id="openContactBtn" type="button">যোগাযোগ করুন</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="muted" id="welcomeTag">স্বাগতম আমার পোর্টফোলিওতে</div>
+        <h1 id="heroTitle">Pronoy Saha — Alexfx</h1>
+        <p class="muted" id="heroBio">
+          আমি মূলত ফ্রি ফায়ার গেমিং ইউটিউবারদের জন্য মোবাইল দিয়ে থাম্বনেইল, লোগো, প্রোফাইল পিকচার, ব্যানার, পোস্টার, রেন্ডার ও রোস্টার ডিজাইন করি।
+        </p>
+        <div class="row-actions">
+          <a class="btn btn-primary" href="#gallery">কাজের ডেমো দেখুন</a>
+          <button class="btn" id="heroContactBtn" type="button">টেলিগ্রাম / হোয়াটসঅ্যাপ</button>
+        </div>
+      </div>
+      <div class="card logo-box">
+        <img id="heroLogo" src="IMG_20260420150205827.jpg" alt="Original Alexfx Logo" />
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom:28px;">
+      <h2>অভিজ্ঞতা ও কাজের ক্ষেত্র</h2>
+      <div class="exp-list" id="expList"></div>
+    </section>
+
+    <section id="gallery">
+      <h2>ডেমো গ্যালারি</h2>
+      <div class="tabs" id="categoryTabs"></div>
+      <div class="grid" id="galleryGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container nav">
+      <div>
+        <strong id="footerName">Pronoy Saha (Alexfx)</strong>
+        <div class="muted" id="footerEmail">sahapronoy111@gmail.com</div>
+      </div>
+      <div class="row-actions" style="margin:0;">
+        <a class="btn" id="ytLink" href="https://youtube.com/@alexfx01?si=Pnr-HvlTyCtT4aeP" target="_blank" rel="noopener">ইউটিউব</a>
+        <a class="btn" id="ttLink" href="https://tiktok.com/@alexfx017" target="_blank" rel="noopener">টিকটক</a>
+        <button class="btn" id="adminBtn" type="button">অ্যাডমিন লগইন</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact Choice Modal -->
+  <div class="modal" id="contactModal">
+    <div class="card modal-box">
+      <h3>যোগাযোগের মাধ্যম বেছে নিন</h3>
+      <p class="muted">আপনার সুবিধামতো টেলিগ্রাম অথবা হোয়াটসঅ্যাপে মেসেজ করুন।</p>
+      <div class="row-actions">
+        <a class="btn btn-primary" id="tgLink" href="https://t.me/Alexefx018" target="_blank" rel="noopener">টেলিগ্রাম (@Alexefx018)</a>
+        <a class="btn" id="waLink" href="https://wa.me/8801774494963" target="_blank" rel="noopener">হোয়াটসঅ্যাপ (01774494963)</a>
+      </div>
+      <p class="muted" style="margin-top:12px;">হোয়াটসঅ্যাপ হ্যান্ডেল: <span id="waHandle">@Alexefx017</span></p>
+      <button class="btn" onclick="closeModal('contactModal')" type="button">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="lightboxModal" onclick="closeModal('lightboxModal')">
+    <div class="card modal-box" onclick="event.stopPropagation()">
+      <img id="lbImg" src="" alt="" style="width:100%;border-radius:12px;margin-bottom:10px;" />
+      <strong id="lbTitle"></strong>
+      <div class="muted" id="lbViews"></div>
+      <div class="row-actions"><button class="btn" onclick="closeModal('lightboxModal')" type="button">বন্ধ করুন</button></div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal" id="adminModal">
+    <div class="card modal-box">
+      <h3>অ্যাডমিন কন্ট্রোল প্যানেল</h3>
+      <div id="adminLoginBox">
+        <div class="field">
+          <label>অ্যাডমিন পিন</label>
+          <input type="password" id="adminPinInput" placeholder="পিন লিখুন" />
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-primary" id="verifyPinBtn" type="button">লগইন</button>
+          <button class="btn" onclick="closeModal('adminModal')" type="button">বাতিল</button>
+        </div>
+      </div>
+
+      <div id="adminPanelBox" style="display:none;">
+        <div class="field"><label>নাম</label><input id="edName" /></div>
+        <div class="field"><label>পরিচিতি / ব্র্যান্ড</label><input id="edBrand" /></div>
+        <div class="field"><label>লোগো ফাইলের নাম বা URL</label><input id="edLogo" /></div>
+        <div class="field"><label>বায়ো</label><textarea id="edBio" rows="2"></textarea></div>
+        <div class="field"><label>ক্যাটাগরি নাম (কমা দিয়ে ৪টি)</label><input id="edCats" /></div>
+        <hr style="border-color:var(--border);margin:14px 0;" />
+        <h4>নতুন গ্যালারি আইটেম যোগ করুন</h4>
+        <div class="field">
+          <label>ক্যাটাগরি</label>
+          <select id="newCat"></select>
+        </div>
+        <div class="field"><label>শিরোনাম</label><input id="newTitle" placeholder="যেমন: নতুন গেমিং থাম্বনেইল" /></div>
+        <div class="field"><label>ভিউজ</label><input id="newViews" placeholder="যেমন: ১২৫K ভিউজ" /></div>
+        <div class="field"><label>ছবির ফাইল নাম বা URL</label><input id="newImg" placeholder="SAVE_20261221_161943.jpg" /></div>
+        <div class="row-actions">
+          <button class="btn btn-primary" id="addItemBtn" type="button">যুক্ত করুন</button>
+          <button class="btn" id="saveSiteBtn" type="button">সব সেভ করুন</button>
+          <button class="btn" id="resetSiteBtn" type="button">ডিফল্ট রিসেট</button>
+          <button class="btn" onclick="closeModal('adminModal')" type="button">বন্ধ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "alexfx_portfolio_v1";
+    const ADMIN_PIN = "alexfx2026";
+
+    const DEFAULT_DATA = {
+      name: "Pronoy Saha",
+      brand: "Alexfx",
+      logo: "IMG_20260420150205827.jpg",
+      bio: "আমি মূলত ফ্রি ফায়ার গেমিং ইউটিউবারদের জন্য মোবাইল দিয়ে থাম্বনেইল, লোগো, প্রোফাইল পিকচার, ব্যানার, পোস্টার, রেন্ডার ও রোস্টার ডিজাইন করি।",
+      email: "sahapronoy111@gmail.com",
+      youtube: "https://youtube.com/@alexfx01?si=Pnr-HvlTyCtT4aeP",
+      tiktok: "https://tiktok.com/@alexfx017",
+      telegram: "https://t.me/Alexefx018",
+      whatsapp: "https://wa.me/8801774494963",
+      waHandle: "@Alexefx017",
+      categories: ["থাম্বনেইল", "লোগো", "ব্যানার", "পোস্টার"],
+      experience: [
+        "ফ্রি ফায়ার গেমিং চ্যানেলের জন্য হাই-সিটিআর (CTR) থাম্বনেইল ডিজাইন",
+        "টিম লোগো, প্রোফাইল পিকচার, ইউটিউব ব্যানার ও ইভেন্ট পোস্টার তৈরি",
+        "মোবাইল ওয়ার্কফ্লোতে দ্রুত ডেলিভারি এবং রেন্ডার/রোস্টার লেআউট"
+      ],
+      items: [
+        { cat: "থাম্বনেইল", title: "টুর্নামেন্ট খেলে AK47 MAX", views: "২৪০K ভিউজ", img: "SAVE_20261221_161943.jpg" },
+        { cat: "থাম্বনেইল", title: "ডুও টুর্নামেন্টে প্রফিট ২১০+ টাকা", views: "১৮৫K ভিউজ", img: "SAVE_20261221_161210.jpg" },
+        { cat: "থাম্বনেইল", title: "PG LDR কে নিয়ে চ্যাম্পিয়ন", views: "৩১০K ভিউজ", img: "SAVE_20261221_161204.jpg" },
+        { cat: "থাম্বনেইল", title: "TOP1-SHUVO কে নিয়ে ডুও টুর্নামেন্ট", views: "১৫০K ভিউজ", img: "SAVE_20261221_161113.jpg" },
+        { cat: "থাম্বনেইল", title: "আপডেটের পরে FAST M590 চালাবেন?", views: "১৯৫K ভিউজ", img: "IMG_20261221153857627.jpg" },
+        { cat: "থাম্বনেইল", title: "জীবনের প্রথম বার CHAMPION RUSH", views: "২২০K ভিউজ", img: "IMG_20261218215029856.jpg" },
+        { cat: "থাম্বনেইল", title: "নতুন PRO BADGE আপডেট", views: "৪১০K ভিউজ", img: "Qh7mer1nzvI-HD.jpg" },
+        { cat: "থাম্বনেইল", title: "সেরা ১০ ইউটিউবার পাবে V Badge", views: "৫৩০K ভিউজ", img: "udyV0D6SzZo-HD.jpg" }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || structuredClone(DEFAULT_DATA);
+    let activeCat = state.categories[0] || "থাম্বনেইল";
+    let isAdmin = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function render() {
+      document.getElementById("headerLogo").src = state.logo;
+      document.getElementById("heroLogo").src = state.logo;
+      document.getElementById("headerBrand").textContent = state.brand;
+      document.getElementById("heroTitle").textContent = `${state.name} — ${state.brand}`;
+      document.getElementById("heroBio").textContent = state.bio;
+      document.getElementById("footerName").textContent = `${state.name} (${state.brand})`;
+      document.getElementById("footerEmail").textContent = state.email;
+      document.getElementById("ytLink").href = state.youtube;
+      document.getElementById("ttLink").href = state.tiktok;
+      document.getElementById("tgLink").href = state.telegram;
+      document.getElementById("waLink").href = state.whatsapp;
+      document.getElementById("waHandle").textContent = state.waHandle;
+
+      const expList = document.getElementById("expList");
+      expList.innerHTML = state.experience.map(e => `<div class="exp-item">${e}</div>`).join("");
+
+      const tabs = document.getElementById("categoryTabs");
+      tabs.innerHTML = state.categories.map(cat =>
+        `<button class="btn tab ${cat === activeCat ? "active" : ""}" onclick="selectCat('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
+      ).join("");
+
+      const filtered = state.items.filter(i => i.cat === activeCat);
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = filtered.length
+        ? filtered.map((item) => {
+            const realIdx = state.items.indexOf(item);
+            return `
+              <div class="thumb-card" onclick="openLightbox(${realIdx})">
+                <img src="${item.img}" alt="${item.title}" />
+                <div class="overlay">
+                  <strong>${item.title}</strong>
+                  <small>${item.views || ""}</small>
+                  ${isAdmin ? `<button class="btn" style="margin-top:6px;padding:4px 8px;font-size:12px;" onclick="event.stopPropagation();deleteItem(${realIdx})">ডিলিট</button>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="card muted">এই ক্যাটাগরিতে এখনো কোনো ডেমো যুক্ত করা হয়নি।</div>`;
+    }
+
+    function selectCat(cat) { activeCat = cat; render(); }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openLightbox(idx) {
+      const item = state.items[idx];
+      if (!item) return;
+      document.getElementById("lbImg").src = item.img;
+      document.getElementById("lbTitle").textContent = item.title;
+      document.getElementById("lbViews").textContent = item.views || "";
+      openModal("lightboxModal");
+    }
+
+    function deleteItem(idx) {
+      if (!isAdmin) return;
+      state.items.splice(idx, 1);
+      saveState();
+      render();
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", (e) => {
+      document.body.classList.toggle("theme-neon");
+      e.target.textContent = document.body.classList.contains("theme-neon") ? "হালকা সবুজ থিম" : "নিয়ন ডার্ক থিম";
+    });
+
+    document.getElementById("openContactBtn").addEventListener("click", () => openModal("contactModal"));
+    document.getElementById("heroContactBtn").addEventListener("click", () => openModal("contactModal"));
+
+    document.getElementById("adminBtn").addEventListener("click", () => {
+      document.getElementById("adminLoginBox").style.display = isAdmin ? "none" : "block";
+      document.getElementById("adminPanelBox").style.display = isAdmin ? "block" : "none";
+      if (isAdmin) fillAdminForm();
+      openModal("adminModal");
+    });
+
+    document.getElementById("verifyPinBtn").addEventListener("click", () => {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin !== ADMIN_PIN) { alert("ভুল পিন!"); return; }
+      isAdmin = true;
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminPanelBox").style.display = "block";
+      fillAdminForm();
+      render();
+    });
+
+    function fillAdminForm() {
+      document.getElementById("edName").value = state.name;
+      document.getElementById("edBrand").value = state.brand;
+      document.getElementById("edLogo").value = state.logo;
+      document.getElementById("edBio").value = state.bio;
+      document.getElementById("edCats").value = state.categories.join(", ");
+      const sel = document.getElementById("newCat");
+      sel.innerHTML = state.categories.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    document.getElementById("saveSiteBtn").addEventListener("click", () => {
+      state.name = document.getElementById("edName").value.trim() || state.name;
+      state.brand = document.getElementById("edBrand").value.trim() || state.brand;
+      state.logo = document.getElementById("edLogo").value.trim() || state.logo;
+      state.bio = document.getElementById("edBio").value.trim() || state.bio;
+      const cats = document.getElementById("edCats").value.split(",").map(s => s.trim()).filter(Boolean);
+      if (cats.length === 4) {
+        state.categories = cats;
+        activeCat = cats[0];
+      }
+      saveState();
+      fillAdminForm();
+      render();
+      alert("সেভ হয়েছে!");
+    });
+
+    document.getElementById("addItemBtn").addEventListener("click", () => {
+      const cat = document.getElementById("newCat").value;
+      const title = document.getElementById("newTitle").value.trim();
+      const views = document.getElementById("newViews").value.trim();
+      const img = document.getElementById("newImg").value.trim();
+      if (!title || !img) { alert("শিরোনাম ও ছবির নাম দিন।"); return; }
+      state.items.unshift({ cat, title, views, img });
+      activeCat = cat;
+      saveState();
+      render();
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newViews").value = "";
+      document.getElementById("newImg").value = "";
+    });
+
+    document.getElementById("resetSiteBtn").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_DATA);
+      activeCat = state.categories[0];
+      saveState();
+      fillAdminForm();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
